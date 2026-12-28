@@ -6,3 +6,8 @@ fc80042a9e2c78c1c350f6f836e17ef584174bec:docs/_config.travis.yml:generic-api-key
 acdd3443de3152c8098b40bd28580d1634c26639:test/_config.yml:generic-api-key:58
 5ed73b3f1618164b189b8faceb7ee6a2d67d293f:docs/_config.yml:generic-api-key:50
 5ed73b3f1618164b189b8faceb7ee6a2d67d293f:staticfile.yml:generic-api-key:101
+
+# Gitleaks 8.30.1 locates these same upstream examples on different lines.
+fc80042a9e2c78c1c350f6f836e17ef584174bec:docs/_config.travis.yml:generic-api-key:54
+5ed73b3f1618164b189b8faceb7ee6a2d67d293f:docs/_config.yml:generic-api-key:51
+5ed73b3f1618164b189b8faceb7ee6a2d67d293f:staticfile.yml:generic-api-key:104
