@@ -62,22 +62,29 @@ for (const entry of files) {
   const html = await readFile(file, "utf8");
   const document = parse(html, { sourceCodeLocationInfo: true });
   const [head] = findTags(document, "head");
-  const headEnd = head?.sourceCodeLocation?.startTag.endOffset;
-  if (!headEnd) throw new Error(`Missing explicit head tag in ${file}`);
+  const headStart = head?.sourceCodeLocation?.startTag.endOffset;
+  if (!headStart) throw new Error(`Missing explicit head tag in ${file}`);
+
+  // Keep the encoding declaration in the first 1024 bytes, even on pages
+  // with a long list of hashes, while placing the policy before all resources.
+  const firstTag = head.childNodes.find((node) => node.tagName);
+  const insertAt = firstTag?.tagName === "meta" && attribute(firstTag, "charset")
+    ? firstTag.sourceCodeLocation.endOffset
+    : headStart;
 
   const policy = policyFor(document);
   const meta = `<meta http-equiv="Content-Security-Policy" content="${policy}">`;
   const existing = findTags(document, "meta").filter(
     (node) => attribute(node, "http-equiv")?.toLowerCase() === "content-security-policy"
   );
-  const isCurrent = existing.length === 1 && html.startsWith(meta, headEnd);
+  const isCurrent = existing.length === 1 && html.startsWith(meta, insertAt);
   if (isCurrent) continue;
 
   if (checkOnly || existing.length > 0) {
     throw new Error(`Missing, stale, or duplicate Content Security Policy in ${file}`);
   }
 
-  await writeFile(file, html.slice(0, headEnd) + meta + html.slice(headEnd));
+  await writeFile(file, html.slice(0, insertAt) + meta + html.slice(insertAt));
 }
 
 console.log(`${checkOnly ? "Verified" : "Applied"} Content Security Policy on ${files.length} exported HTML files.`);
