@@ -381,22 +381,24 @@ test("mobile feature carousels share one default card size and reviews fit", asy
   expect(reviewFits).toBe(true);
 });
 
-test("feature carousel Previous mirrors the Next card movement", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto("/", { waitUntil: "load" });
-  const carousel = page.locator(".feature-carousel-blog .feature-carousel");
-  await carousel.scrollIntoViewIfNeeded();
+for (const { control, direction, departingPosition } of [
+  { control: "Next item", direction: "next", departingPosition: "previous" },
+  { control: "Previous item", direction: "previous", departingPosition: "next" }
+]) {
+  test(`feature carousel animates card movement for ${control}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/", { waitUntil: "load" });
+    const carousel = page.locator(".feature-carousel-blog .feature-carousel");
+    await carousel.scrollIntoViewIfNeeded();
 
-  await page.getByRole("button", { name: "Next item" }).click();
-  await expect(carousel.locator(".student-review-card.is-previous")).toHaveCSS("animation-name", "carousel-card-next-depart");
-  await expect(carousel.locator(".student-review-card.is-active")).toHaveCSS("animation-name", "carousel-card-next-arrive");
-
-  await page.waitForTimeout(850);
-  await page.getByRole("button", { name: "Previous item" }).click();
-  await expect(carousel.locator(".student-review-card.is-next")).toHaveCSS("animation-name", "carousel-card-previous-depart");
-  await expect(carousel.locator(".student-review-card.is-active")).toHaveCSS("animation-name", "carousel-card-previous-arrive");
-});
+    await carousel.getByRole("button", { name: control }).click();
+    await expect(carousel.locator(`.student-review-card.is-${departingPosition}`))
+      .toHaveCSS("animation-name", `carousel-card-${direction}-depart`);
+    await expect(carousel.locator(".student-review-card.is-active"))
+      .toHaveCSS("animation-name", `carousel-card-${direction}-arrive`);
+  });
+}
 
 test("feature carousel controls keep standard sizing and synchronized motion", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
