@@ -2,6 +2,7 @@ import TopicPill from "@/components/topic_pill";
 import Link from "next/link";
 import ContextBackLink from "@/components/context_back_link";
 import DecisionTreeGrowth from "@/components/decision_tree_growth";
+import ResponsiveImage from "@/components/responsive_image";
 import { getAdjacentPosts, getRelatedPosts } from "@/lib/posts";
 import SpainRecapScrolly from "@/components/spain_recap_scrolly";
 import SanFranciscoPhotoMap from "@/components/san_francisco_photo_map";
@@ -76,9 +77,19 @@ export default function PostContent({ post }) {
                 {relatedPosts.map((related) => (
                   <li key={related.href}>
                     <Link href={related.href}>
-                      <strong>{related.title}</strong>
-                      <small>{related.readingMinutes} min read</small>
-                      <span aria-hidden="true">→</span>
+                      {related.previewImage ? (
+                        <ResponsiveImage
+                          className="post-related-thumbnail"
+                          src={related.previewImage}
+                          sizes="(max-width: 760px) 112px, 96px"
+                          width={112}
+                          height={63}
+                        />
+                      ) : null}
+                      <span className="post-related-copy">
+                        <strong>{related.title}</strong>
+                        <small>{related.readingMinutes} min read</small>
+                      </span>
                     </Link>
                   </li>
                 ))}
