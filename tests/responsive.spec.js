@@ -518,27 +518,34 @@ test("home map initializes only as its section approaches the viewport", async (
 });
 
 for (const width of [390, 768, 1024]) {
-  test(`map details overlay the map with a close control at ${width}px`, async ({ page }) => {
+  test(`map details overlay the map with a close control at ${width}px`, async ({ page, hasTouch }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.goto("/", { waitUntil: "load" });
-    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight * 0.55));
-    await expect(page.locator(".region-overview-map")).toBeVisible({ timeout: 15_000 });
-    await page.getByRole("button", { name: /^Open Europe:/ }).click();
-    await page.getByRole("button", { name: /^United Kingdom:/ }).click();
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const map = page.getByRole("region", { name: "I bring a wide range of global experience" });
+    // The wrapper stays mounted when the lazy placeholder is replaced.
+    await map.locator("..").scrollIntoViewIfNeeded();
+    const shell = map.locator(".global-map-shell");
+    await expect(shell.locator(".region-overview-map")).toBeVisible({ timeout: 15_000 });
 
-    await expect(page.locator(".map-detail-card")).toHaveCSS("position", "absolute");
-    const closeButton = page.getByRole("button", { name: "Close map details" });
+    const activate = (target) => hasTouch ? target.tap() : target.click();
+    await activate(shell.getByRole("button", { name: /^Open Europe:/ }));
+    await expect(shell).toHaveAttribute("data-mode", "region");
+    await activate(shell.getByRole("button", { name: /^United Kingdom:/ }));
+    await expect(shell).toHaveAttribute("data-detail", "country");
+
+    const panel = shell.getByRole("complementary");
+    await expect(panel).toHaveCSS("position", "absolute");
+    const closeButton = panel.getByRole("button", { name: "Close map details" });
     await expect(closeButton).toBeVisible();
-    const panelFitsMap = await page.locator(".map-detail-card").evaluate((panel) => {
+    const panelFitsMap = await panel.evaluate((panel) => {
       const panelBounds = panel.getBoundingClientRect();
       const mapBounds = panel.closest(".global-map-shell").getBoundingClientRect();
       return panelBounds.top >= mapBounds.top - 1 && panelBounds.bottom <= mapBounds.bottom + 1;
     });
     expect(panelFitsMap).toBe(true);
-    await page.locator(".collaboration-tile").first().click();
-    const selectedPanel = page.locator(".map-detail-card.has-selected-work");
-    await expect(selectedPanel).toBeVisible();
-    const selectedGeometry = await selectedPanel.evaluate((panel) => {
+    await activate(panel.getByRole("button", { name: "Department of Trust Research" }));
+    await expect(panel.getByRole("heading", { name: "Department of Trust" })).toBeVisible();
+    const selectedGeometry = await panel.evaluate((panel) => {
       const panelBounds = panel.getBoundingClientRect();
       const mapBounds = panel.closest(".global-map-shell").getBoundingClientRect();
       return {
@@ -549,7 +556,8 @@ for (const width of [390, 768, 1024]) {
     expect(selectedGeometry.fitsMap).toBe(true);
     expect(selectedGeometry.hasInternalScroll).toBe(false);
     await expect(closeButton.locator("svg")).toBeVisible();
-    await closeButton.click();
+    await activate(closeButton);
     await expect(closeButton).toBeHidden();
+    await expect(shell).toHaveAttribute("data-detail", "region");
   });
 }
