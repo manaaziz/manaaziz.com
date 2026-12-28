@@ -69,31 +69,24 @@ export default function PostContent({ post }) {
       ) : (
         <div className="post-content-grid">
           {renderPostBody()}
-          <aside className="post-related-panel" aria-label="Related items">
-            <p className="eyebrow">Related</p>
-            <h2>Keep reading</h2>
-            <div className="post-related-list">
-              {!post.isSeries ? (
-                <Link href={`/manalogue/${post.subjectSlug}`}>
-                  <span>Manalogue subject</span>
-                  <strong>{post.subjectTitle}</strong>
-                  <small>Browse all posts tagged {post.subjectTitle.toLowerCase()}</small>
-                </Link>
-              ) : (
-                <Link href={seriesHref}>
-                  <span>Series</span>
-                  <strong>{post.collectionTitle}</strong>
-                  <small>Open the full archive</small>
-                </Link>
-              )}
-              {relatedPosts.map((related) => (
-                <Link href={related.href} key={related.href}>
-                  <span>{related.isSeries ? related.seriesTitle : related.subjectTitle}</span>
-                  <strong>{related.title}</strong>
-                  <small>{related.readingMinutes} min read</small>
-                </Link>
-              ))}
-            </div>
+          <aside className="post-related-panel" aria-labelledby="post-related-heading">
+            <h2 id="post-related-heading">Keep reading</h2>
+            {relatedPosts.length > 0 ? (
+              <ul className="post-related-list">
+                {relatedPosts.map((related) => (
+                  <li key={related.href}>
+                    <Link href={related.href}>
+                      <strong>{related.title}</strong>
+                      <small>{related.readingMinutes} min read</small>
+                      <span aria-hidden="true">→</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+            <Link className="post-related-archive" href={backHref}>
+              More from {post.isSeries ? post.collectionTitle : post.subjectTitle} <span aria-hidden="true">→</span>
+            </Link>
           </aside>
         </div>
       )}

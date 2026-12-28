@@ -271,6 +271,7 @@ function readSeriesPosts(seriesSlug, { includeDrafts = false } = {}) {
         images,
         readingMinutes: estimateReadingMinutes(contentHtml),
         headings: getHeadings(contentHtml),
+        relatedHrefs: parseList(data.related),
         tags,
         map: {
           featured: parseBoolean(data.mapFeatured),
@@ -347,10 +348,15 @@ export function getAdjacentPosts(post) {
   };
 }
 
-export function getRelatedPosts(post, count = 4) {
+export function getRelatedPosts(post, count = 3) {
   const currentTags = new Set(post.tags.map((tag) => tag.toLowerCase()));
-  return getAllPosts()
-    .filter((candidate) => candidate.href !== post.href && (!candidate.archived || post.archived))
+  const candidates = getAllPosts()
+    .filter((candidate) => candidate.href !== post.href && (!candidate.archived || post.archived));
+  const byHref = new Map(candidates.map((candidate) => [candidate.href, candidate]));
+  const curated = [...new Set(post.relatedHrefs || [])].map((href) => byHref.get(href)).filter(Boolean);
+  if (curated.length > 0) return curated.slice(0, count);
+
+  return candidates
     .map((candidate) => {
       const tagScore = candidate.tags.filter((tag) => currentTags.has(tag.toLowerCase())).length;
       const seriesScore = candidate.seriesSlug === post.seriesSlug ? 3 : 0;
