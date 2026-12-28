@@ -6,6 +6,8 @@ const root = process.cwd();
 const widths = [480, 960];
 const sources = [
   "/assets/images/mana-azizsoltani-professional-portrait.webp",
+  "/assets/images/consultant_pic.webp",
+  "/assets/photos/manila_blog/mana-azizsoltani-iag-manila-panel.webp",
   "/assets/photos/fab333_madrid/fab_madrid_day5.webp",
   "/assets/photos/fab333_madrid/fab_val_day2.webp",
   "/assets/photos/fab333_reunion_group.webp",

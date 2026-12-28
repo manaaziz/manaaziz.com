@@ -9389,9 +9389,9 @@ h3 {
 }
 
 .post-related-list a {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 0.3rem 0.75rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
   padding: 0.75rem 0;
   border-bottom: 1px solid var(--line);
   color: var(--ink);
@@ -9404,21 +9404,31 @@ h3 {
   text-underline-offset: 0.15em;
 }
 
+.post-related-thumbnail {
+  flex: none;
+  width: 6rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+  background: var(--surface-raised);
+}
+
+.post-related-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
 .post-related-list small {
-  grid-column: 1;
   color: var(--muted);
   font-size: 0.82rem;
 }
 
 .post-related-list strong {
-  grid-column: 1;
   font-size: 1rem;
   line-height: 1.32;
-}
-
-.post-related-list span {
-  grid-area: 1 / 2 / span 2;
-  align-self: center;
+  overflow-wrap: anywhere;
 }
 
 .post-related-archive {
@@ -9429,6 +9439,12 @@ h3 {
   font-size: 0.9rem;
   font-weight: 700;
   text-underline-offset: 0.15em;
+}
+
+@media (max-width: 760px) {
+  .post-related-thumbnail {
+    width: clamp(5.5rem, 29vw, 7rem);
+  }
 }
 
 .post-body p,
