@@ -3008,6 +3008,12 @@ h3 {
   margin-top: var(--section-gap);
 }
 
+.work-mix-hint {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .work-mix-layout {
   display: grid;
   place-items: center;
@@ -3055,6 +3061,7 @@ h3 {
 
 .work-pie-slice {
   cursor: pointer;
+  stroke: var(--work-accent);
   outline: none;
   transform-box: fill-box;
   transform-origin: center;
@@ -3065,16 +3072,19 @@ h3 {
     transform 180ms var(--ease-out-back);
 }
 
-.work-pie-slice.consulting {
-  stroke: #49091e;
+.work-pie-slice.consulting,
+.work-mix-card.consulting {
+  --work-accent: #29364c;
 }
 
-.work-pie-slice.research {
-  stroke: #ab2146;
+.work-pie-slice.research,
+.work-mix-card.research {
+  --work-accent: #627a9b;
 }
 
-.work-pie-slice.teaching {
-  stroke: #e69aaa;
+.work-pie-slice.teaching,
+.work-mix-card.teaching {
+  --work-accent: #c2934f;
 }
 
 .work-pie-wrap[data-comparing="true"] .work-pie-slice:not([data-active="true"]) {
@@ -3131,6 +3141,7 @@ h3 {
   min-height: 8rem;
   padding: 0.85rem;
   border: 1px solid var(--line-strong);
+  border-inline-start: 3px solid var(--work-accent, var(--line-strong));
   border-radius: 8px;
   background: rgba(255, 250, 241, 0.94);
   box-shadow:
@@ -3170,7 +3181,7 @@ h3 {
 }
 
 .work-mix-card[data-active="true"] {
-  border-color: var(--ink);
+  border-color: var(--work-accent, var(--ink));
   box-shadow:
     0 0 0 0.2rem rgba(23, 23, 23, 0.06),
     0 0 2.4rem rgba(23, 23, 23, 0.14),
