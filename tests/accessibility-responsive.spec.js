@@ -11,9 +11,10 @@ async function tabTo(page, locator, maximumTabs = 12) {
 test("desktop navigation is keyboard reachable and visibly focused", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-webkit", "iOS Safari does not enable hardware Tab traversal by default.");
   await page.setViewportSize({ width: 1024, height: 900 });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const aboutLink = page.locator(".nav-links").getByRole("link", { name: "About", exact: true });
+  await expect(aboutLink).toBeVisible();
   await tabTo(page, aboutLink);
   await expect(aboutLink).toBeFocused();
   await expect(aboutLink).toMatchAriaSnapshot(`- link "About"`);
@@ -31,7 +32,7 @@ test("desktop navigation is keyboard reachable and visibly focused", async ({ pa
 test("mobile navigation supports keyboard open, Escape, and focus return", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === "mobile-webkit", "iOS Safari does not enable hardware Tab traversal by default.");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/", { waitUntil: "networkidle" });
+  await page.goto("/", { waitUntil: "domcontentloaded" });
 
   const menuButton = page.getByRole("button", { name: "Open menu" });
   await expect.poll(() => menuButton.evaluate((element) =>
