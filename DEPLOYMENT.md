@@ -10,7 +10,7 @@ Deployment is intentionally being prepared but not turned on yet. When Mana says
 2. Commit and push any final website changes.
 3. Confirm the GitHub Pages workflow is present at `.github/workflows/deploy.yml`.
 4. In GitHub, switch Pages to **GitHub Actions** as the build source.
-5. Add `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` to GitHub Actions variables or secrets.
+5. Add `NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN` to GitHub Actions repository variables.
 6. Confirm the custom domain is `manaaziz.com`.
 7. Confirm DNS records point to GitHub Pages.
 8. Trigger the deployment by pushing to `master` or manually running the workflow.
@@ -51,19 +51,11 @@ After DNS propagates, GitHub Pages can issue the HTTPS certificate.
 
 The About page Mapbox globe needs a public Mapbox token at build time.
 
-In GitHub, go to **Settings** -> **Secrets and variables** -> **Actions** and add either:
+In GitHub, open **Settings** → **Secrets and variables** → **Actions** → **Variables** and add this repository variable.
 
 ```txt
 Variable: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
 ```
-
-or:
-
-```txt
-Secret: NEXT_PUBLIC_MAPBOX_ACCESS_TOKEN
-```
-
-The deployment workflow reads either one.
 
 ## Deployment Flow
 
