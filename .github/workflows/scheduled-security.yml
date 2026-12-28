@@ -1,0 +1,15 @@
+name: Scheduled security checks
+
+# GitHub can disable inactive scheduled workflows. Keep PR-required checks
+# in their own workflow so they continue to run when the schedule is disabled.
+on:
+  schedule:
+    - cron: "23 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    uses: ./.github/workflows/security.yml

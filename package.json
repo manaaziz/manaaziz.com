@@ -5,7 +5,7 @@
   "description": "Personal academic portfolio for Mana Azizsoltani.",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build && node scripts/apply_export_csp.mjs",
     "start": "next start",
     "lint": "node scripts/validate_site.mjs",
     "test:responsive": "playwright test",
@@ -14,7 +14,7 @@
     "audit:assets": "node scripts/audit_assets.mjs",
     "generate:responsive-images": "node scripts/generate_responsive_images.mjs",
     "measure:performance": "node scripts/measure_page_performance.mjs",
-    "validate:export": "node scripts/validate_export.mjs",
+    "validate:export": "node scripts/validate_export.mjs && node scripts/apply_export_csp.mjs --check",
     "migrate:photos": "node scripts/migrate_photos_to_webp.mjs",
     "optimize:assets": "node scripts/optimize_public_images.mjs",
     "optimize:assets:write": "node scripts/optimize_public_images.mjs --write"
@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.62.1",
+    "parse5": "^8.1.1",
     "sharp": "^0.35.5"
   },
   "overrides": {
