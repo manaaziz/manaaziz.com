@@ -63,10 +63,10 @@ export const metadata = {
   authors: [{ name: siteTitle, url: "/" }],
   icons: {
     icon: [
-      { url: "/mana-poker-chip-favicon.ico", sizes: "64x64", type: "image/x-icon" },
-      { url: "/icon.png?v=mana-poker-chip", sizes: "512x512", type: "image/png" }
+      { url: "/mana-poker-chip-favicon.ico?v=round-chip-v2", sizes: "16x16 32x32 48x48 64x64", type: "image/x-icon" },
+      { url: "/icon.png?v=round-chip-v2", sizes: "512x512", type: "image/png" }
     ],
-    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }]
+    apple: [{ url: "/apple-icon.png?v=round-chip-v2", sizes: "180x180", type: "image/png" }]
   },
   openGraph: {
     title: siteTitle,
