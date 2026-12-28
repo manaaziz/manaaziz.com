@@ -114,7 +114,6 @@ export default function WorkMixChart({ id, items = defaultWorkMix }) {
     <section className="work-mix-section" id={id} aria-labelledby="work-mix-title">
       <div className="section-intro">
         <h2 id="work-mix-title">I am a consultant with passion for research and teaching</h2>
-        <p className="work-mix-hint">Select a slice to explore.</p>
       </div>
 
       <div className="work-mix-layout">
