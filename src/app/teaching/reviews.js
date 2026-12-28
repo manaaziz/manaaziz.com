@@ -102,5 +102,37 @@ export const studentReviews = [
     semester: "Spring 2026",
     review:
       "Mana came in halfway through the semester, but provided clear instruction and helped me gain an overall better understanding of the concepts. He came through and really showed up for the students."
+  },
+  {
+    courseNumber: "HOA 732",
+    courseName: "Advanced Statistics in R for Hospitality and Business",
+    university: "UNLV",
+    semester: "Fall 2026",
+    review:
+      "Dr. Mana is incredibly kind and approachable. He provides constructive and timely feedback, and his course is exceptionally well organized. I appreciate how he brings his own expertise in machine learning into hospitality research, which is exactly what our field needs. This is by far the most useful course I have taken since beginning my PhD program. I have learned a great deal about different machine learning models and their potential applications in hospitality research. I will definitely and strongly recommend this course to other PhD students. I sincerely hope Dr. Mana continues teaching this course so that more hospitality PhD students can benefit from his expertise."
+  },
+  {
+    courseNumber: "HOA 732",
+    courseName: "Advanced Statistics in R for Hospitality and Business",
+    university: "UNLV",
+    semester: "Fall 2026",
+    review:
+      "Professor Azizsoltani is extremely smart and helped me greatly in learning many new statistics concepts using R. I would not say he has any weaknesses. I very much enjoyed taking his course."
+  },
+  {
+    courseNumber: "HOA 732",
+    courseName: "Advanced Statistics in R for Hospitality and Business",
+    university: "UNLV",
+    semester: "Fall 2026",
+    review:
+      "The course is exceptionally well structured. Each module includes instructional videos, R scripts, sample code, and supporting materials. Everything is clearly explained and easy to follow. Despite being an online course, I found the learning experience highly effective and engaging. The course content is valuable and relevant to hospitality research. Learning different machine learning models has significantly expanded my methodological knowledge and research capabilities. I particularly appreciate the balance between theoretical knowledge and practical implementation in R."
+  },
+  {
+    courseNumber: "HOA 732",
+    courseName: "Advanced Statistics in R for Hospitality and Business",
+    university: "UNLV",
+    semester: "Fall 2026",
+    review:
+      "Great organization of class material, was very respectful and gave feedback on all assignments which I appreciated very much. He was open to talk when I needed help. I think he was one of the best professors I have ever had at UNLV."
   }
 ];
