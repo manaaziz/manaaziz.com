@@ -81,7 +81,23 @@ if (dsn) {
         }
         return breadcrumb;
       },
-      beforeSend: sanitizeEvent,
+      beforeSend(event, hint) {
+        const exceptions = event.exception?.values;
+        const exception = exceptions?.[0];
+
+        // Android in-app browser instrumentation can report a lost native bridge on a site page.
+        if (
+          exceptions?.length === 1 &&
+          exception?.value === "Error invoking postMessage: Java object is gone" &&
+          exception.stacktrace?.frames?.some(
+            ({ filename }) => filename === "iabjs://navigation_performance_logger_android"
+          )
+        ) {
+          return null;
+        }
+
+        return sanitizeEvent(event, hint);
+      },
       beforeSendTransaction: sanitizeEvent
     });
   } catch (error) {
