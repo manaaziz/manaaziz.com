@@ -111,9 +111,6 @@ export default function Home() {
         <div className="section-intro home-stream-heading">
           <p className="eyebrow">Manalogue</p>
           <h2>The Manalogue is the home for all things Mana.</h2>
-          <Link className="button" href="/manalogue">
-            Open The Manalogue
-          </Link>
         </div>
         <FeatureCarousel
           ariaLabel="Latest post carousel controls"

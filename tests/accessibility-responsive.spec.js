@@ -50,7 +50,7 @@ test("focused main content is not obscured by the sticky header", async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const target = page.getByRole("link", { name: "Open The Manalogue" });
+  const target = page.locator(".home-stream").getByRole("link", { name: /read post/i });
   await target.focus();
   await target.scrollIntoViewIfNeeded();
   const positions = await page.evaluate(() => {

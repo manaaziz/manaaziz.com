@@ -72,7 +72,7 @@ test("shared buttons use the feature carousel 3D edge direction", async ({ page 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "domcontentloaded" });
 
-  const sharedButton = page.getByRole("link", { name: "Open The Manalogue" });
+  const sharedButton = page.locator(".hero-home").getByRole("link", { name: "The Manalogue" });
   const featureButton = page.locator(".feature-blog-body strong").first();
   await sharedButton.scrollIntoViewIfNeeded();
 
