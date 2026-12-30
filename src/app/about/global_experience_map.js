@@ -436,7 +436,7 @@ const globalRegions = [
     summary: "Invited academic exchange and applied analytics conversations in Argentina.",
     countries: ["ar"],
     defaultCountry: "ar",
-    position: { left: "34%", top: "70%" },
+    position: { left: "34%", top: "74%" },
     mapCountries: ["ar", "bo", "br", "cl", "co", "ec", "fk", "gf", "gy", "pe", "py", "sr", "uy", "ve"],
     viewBox: "195 300 285 380"
   },
@@ -484,7 +484,7 @@ const globalRegions = [
     summary: "Integrated resort, casino, and hospitality analytics work across East and Southeast Asia.",
     countries: ["cn", "kr", "vn", "sg", "ph"],
     defaultCountry: "cn",
-    position: { left: "76%", top: "43%" },
+    position: { left: "76%", top: "36%" },
     mapCountries: [
       "af", "am", "az", "bd", "bn", "bt", "cc", "cn", "cx", "ge", "hk", "id", "in", "jp", "kg", "kh", "kp",
       "kr", "kz", "la", "lk", "mm", "mn", "mo", "my", "np", "ph", "pk", "sg", "th", "tj", "tm", "tw", "uz", "vn"
@@ -975,6 +975,14 @@ const usInteriorBorders = mesh(usAtlas, usAtlas.objects.states, (a, b) => a !== 
 const usOutline = mesh(usAtlas, usAtlas.objects.nation, (a, b) => a === b);
 const usPath = geoPath();
 
+function MapLocationPin() {
+  return (
+    <svg className="map-location-pin" viewBox="0 0 16 16" aria-hidden="true">
+      <path fill="currentColor" fillRule="evenodd" d="M8 1a5 5 0 0 0-5 5c0 3.5 5 9 5 9s5-5.5 5-9a5 5 0 0 0-5-5Zm0 7a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z" />
+    </svg>
+  );
+}
+
 export default function GlobalExperienceMap() {
   const [activeId, setActiveId] = useState("");
   const [mapMode, setMapMode] = useState("regions");
@@ -1254,8 +1262,8 @@ export default function GlobalExperienceMap() {
             <div className="regional-map-view">
               <div className="drilldown-topline">
                 {mapMode === "region" ? (
-                  <button className="map-back-button" onClick={() => setMapMode("regions")} type="button">
-                    Back to regions
+                  <button aria-label="Back to regions" className="map-back-button" onClick={() => setMapMode("regions")} type="button">
+                    ← Regions
                   </button>
                 ) : (
                   <span>Choose a region</span>
@@ -1282,6 +1290,7 @@ export default function GlobalExperienceMap() {
                       <button
                         aria-label={`Open ${region.label}: ${region.summary}`}
                         className={displayedGlobalRegionId === region.id ? "region-hotspot is-active" : "region-hotspot"}
+                        data-region={region.id}
                         key={region.id}
                         onClick={() => openGlobalRegion(region.id)}
                         onFocus={() => {
@@ -1298,8 +1307,8 @@ export default function GlobalExperienceMap() {
                         }}
                         type="button"
                       >
+                        <MapLocationPin />
                         <span>{region.label}</span>
-                        <small>{region.countries.length ? "Explore region" : "Coming soon"}</small>
                       </button>
                     ))}
                   </div>
@@ -1363,6 +1372,7 @@ export default function GlobalExperienceMap() {
                       }}
                       type="button"
                     >
+                      <MapLocationPin />
                       <span>{activeCountry.country}</span>
                       <small>{activeCountry.drilldown ? "Open U.S. detail" : "View country projects"}</small>
                     </button>
